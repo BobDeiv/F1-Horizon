@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Formula Horizon</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="">
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+
+    body {
+        font-family: Pixelify Sans;
+        background-image: url("/img/cars.png");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+
+    }
+
+    div {
+        position: absolute;
+        top: 44%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 30px;
+        border-radius: 10px;
+        color: white;
+        align-items: center;
+
+    }
+
+    input {
+        font-size: 15;
+        font-family: Pixelify Sans;
+        padding: 15px;
+        outline: none;
+        border-radius: 10px;
+    }
+
+    button {
+        border-radius: 5px;
+        background: rgb(12, 107, 250);
+        color: white;
+        width: 100%;
+        padding: 10px;
+        font-family: Pixelify Sans;
+
+
+    }
+</style>
+
+<body>
+    <div>
+        <h1 style="color:black; text-align: center;">CADASTRO</h1>
+        <input id="email" type="text" , placeholder="EMAIL:"> <br><br>
+        <input id="name" type="text" , placeholder="NOME:"> <br><br>
+        <input id="lastname" type="text" , placeholder="SOBRENOME:"> <br><br>
+        <input id="password" type="password" , placeholder="SENHA:"><br><br>
+        <button onclick="register()">CADASTRAR</button><br>
+    </div>
+
+    <script>
+        function register() {
+            const name = document.getElementById("name").value
+            const lastname = document.getElementById("lastname").value
+            const email = document.getElementById("email").value
+            const password = document.getElementById("password").value
+
+ if (email === "") {
+        alert("Digite Seu email")
+    } else if (name === "") {
+        alert("Digite seu Nome")
+    } else if (lastname === "") {
+        alert("Digite seu Sobrenome")
+    } else if (password === "") {
+        alert("Digite uma Senha")
+    } else if (localStorage.getItem(email) !== null) {
+        alert("Esse usuário já existe, tente novamente")
+    } else{
+            const user = {
+                name: name,
+                lastname: lastname,
+                email: email,
+                password: password
+
+            }
+            if(name == ""){
+                alert("Campo Name está vazio")
+            }else 
+
+            if (localStorage.getItem(email) != undefined) {
+                alert("Esse Usuário já existe, tente novamente")
+            } else {
+                localStorage.setItem(email, JSON.stringify(user))
+                window.location.href = "login.html"
+            }
+        }
+    }
+    </script>
+
+</body>
+
+</html>

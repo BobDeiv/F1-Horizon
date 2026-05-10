@@ -1,0 +1,76 @@
+@font-face {
+  font-family: PixelifySans;
+  src: url(/fonts/fonts/PixelifySans-VariableFont_wght.ttf);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    /* background-image: url(/img/background.png); */
+    background-size: cover;
+}
+
+.play-board {
+    position: relative;
+    overflow: hidden;
+    width: 450px;
+    height: 800px;
+    border: 1px solid #333;
+    margin: 0% auto;
+    background: gray;
+    display: flex;
+    bottom: 0%;
+    animation: wallpaper-Animation 2s infinite;
+}
+
+@keyframes wallpaper-Animation{
+    from{
+        top:100;
+    }
+
+    to{
+        bottom: 0;
+    }
+}
+
+.player {
+    bottom:0%;
+    left: 7%;
+    transition: transform 0.30s ease-in-out;
+    position: relative;
+}
+
+/* .car {
+    width: 50px;
+    height: 100px;
+    position: relative;
+    bottom: 0%;
+    transform: rotate(180deg);
+}
+
+#car1 {
+    bottom: 0%;
+    right: 7%;
+}
+
+#car2 {
+    bottom: 0%;
+    right: 33%;
+}
+
+#car3 {
+    bottom: 0%;
+    right: 57%;
+} */
+
